@@ -244,7 +244,7 @@ class Sg_Wrap(gym.Wrapper):
             self.bonus_collector += 1
 
             ### tahweesh and reward
-            self.sg1_tahweesh()
+            self.distract_on_sg3()
             if not self.show_episode:
                 reward = reward + self.sg1_reward
             else:
@@ -270,7 +270,7 @@ class Sg_Wrap(gym.Wrapper):
             self.bonus_collector +=1
 
             ### tahweesh and reward
-            self.sg2_tahweesh()
+            self.distract_on_gunit()
             if not self.show_episode:
                 reward = reward + self.sg2_reward
             else:
@@ -279,10 +279,10 @@ class Sg_Wrap(gym.Wrapper):
             ## add up sg3 and tahweesh sg1 on it
             if self.show_episode:
                 self.sg3 = self.sg3 + (self.sg3_space / self.sg3_steps_to_goal_show)
-                self.sg1_tahweesh()
+                self.distract_on_sg3()
             else:
                 self.sg3 = self.sg3 + (self.sg3_space / self.sg3_steps_to_goal)
-                self.sg1_tahweesh()
+                self.distract_on_sg3()
 
             ### mst important counter
             self.reached_sg2 = True
@@ -306,8 +306,8 @@ class Sg_Wrap(gym.Wrapper):
 
 
             ## tahweesh
-            self.sg3_tahweesh()
-            self.sg1_tahweesh()
+            self.distract_on_sg4()
+            self.distract_on_sg3()
 
             ### mst important counter
             self.reached_sg3 = True
@@ -401,7 +401,7 @@ class Sg_Wrap(gym.Wrapper):
             print(f"reset sg1 ")
 
             ## placeholder for prev reach num
-            self.tahweesh_on_sg2()
+            self.distract_on_sg2()
             self.sg1_space= np.array(self.sg3 - self.sg1)
 
             ## most important counter
@@ -525,7 +525,7 @@ class Sg_Wrap(gym.Wrapper):
     #
 
 
-    def sg1_tahweesh(self):
+    def distract_on_sg3(self):
         ## check something like random but not quite like
         ## divide and subtract nums
         if self.test:
@@ -540,7 +540,7 @@ class Sg_Wrap(gym.Wrapper):
         self.sg1= self.sg3- value_to_subtract
         # print(f" sg1 af tahweesh {self.sg1}")
 
-    def sg2_tahweesh(self):
+    def distract_on_gunit(self):
         ## check something like random but not quite like
         ## divide and subtract nums
         if self.test:
@@ -555,7 +555,7 @@ class Sg_Wrap(gym.Wrapper):
         self.sg2 = self.g_unit[:-1] + value_to_add
         # print(f" sg2 af tahweesh {self.sg2}")
 
-    def sg3_tahweesh(self):
+    def distract_on_sg4(self):
         ## check something like random but not quite like
         ## divide and subtract nums
         if self.test:
@@ -570,7 +570,7 @@ class Sg_Wrap(gym.Wrapper):
         self.sg3= self.sg4- value_to_subtract
         # print(f" sg3 af tahweesh {self.sg3}")
 
-    def tahweesh_on_sg2(self):
+    def distract_on_sg2(self):
         ###
         if self.test:
             numb_to_divide = self.test_num
